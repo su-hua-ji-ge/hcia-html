@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=3">
+<title>HCIA 备考 · 手机单页版</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:12px;font:17px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f1419;color:#dde3ea}
+h1{font-size:23px;margin:14px 0 6px;color:#5fc9a8;border-left:4px solid #5fc9a8;padding-left:9px}
+h2{font-size:19px;margin:16px 0 6px;color:#7fb3e8}
+h3{font-size:17px;margin:11px 0 4px;color:#c9a45f}
+p{margin:5px 0}
+.hd{background:#1a2530;border-radius:9px;padding:11px;margin-bottom:12px;border:1px solid #2a3a4a}
+.hd b{color:#5fc9a8}
+details{background:#161e26;border:1px solid #24313d;border-radius:9px;margin:7px 0;padding:0 11px}
+details[open]{padding-bottom:11px}
+summary{padding:10px 0;font-weight:600;color:#7fb3e8;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▶ ";color:#5a7a94;font-size:11px}
+details[open] summary:before{content:"▼ "}
+pre{background:#0b1015;border:1px solid #1e2a35;border-radius:6px;padding:11px;overflow-x:auto;font-size:15px;line-height:1.7;margin:6px 0;color:#b8c6d4}
+code{font-family:ui-monospace,Consolas,monospace;color:#e8b96a}
+table{width:100%;border-collapse:collapse;margin:7px 0;font-size:15px}
+th,td{border:1px solid #2a3a4a;padding:7px 9px;text-align:left}
+th{background:#1a2530;color:#5fc9a8}
+.tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;margin-right:4px}
+.ok{background:#14432f;color:#5fc9a8}
+.half{background:#4a3b14;color:#e8b96a}
+.bad{background:#4a1c1c;color:#e88a8a}
+.warn{background:#3a1f1f;border:1px solid #6a3030;border-radius:8px;padding:9px;margin:9px 0;color:#e8a8a8;font-size:13.5px}
+.tip{background:#142b23;border:1px solid #2a5a44;border-radius:8px;padding:9px;margin:9px 0;color:#a8e8c8;font-size:13.5px}
+.small{font-size:14px;color:#7d8b99}
+hr{border:none;border-top:1px dashed #2a3a4a;margin:14px 0}
+</style>
+<style>
+html{font-size:18px}
+body{font-size:1rem;line-height:1.75}
+h1{font-size:1.45rem}
+h2{font-size:1.2rem}
+h3{font-size:1.02rem}
+p,li,summary,details{font-size:1rem}
+pre{font-size:0.95rem;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+table{font-size:0.95rem}
+.small{font-size:0.85rem}
+button.zb{font-size:1.05rem;padding:10px 16px;border-radius:10px;border:1px solid #2a5a44;background:#142b23;color:#a8e8c8;font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <b>HCIA-Datacom V2.0 · 手机单页版</b><br>
+  更新：2026-12-20 ｜ 重考窗口：2027-02-20~03-05<br>
+  <span class="small">内容：知识树 + 实操命令 + 易混对比 + 复习清单 + 进度</span>
+</div>
+
+<h1>① 当前进度（一眼看）</h1>
+<details open>
+<summary>现在到哪了 / 还剩多少天</summary>
+官方课程 23 章 → V2.0 八块
+第1-3章   数据通信基础 10%   [已学]
+第4章     以太网交换基础      [已学 ✅ 12/14]
+第5章     VLAN 原理与配置     [已学 ✅ + 实验1]
+第6章     STP / RSTP / MSTP  [已学 ✅ + 实验2]
+第7章     以太网链路聚合     [12/21 学]
+第8-11章  IP 技术 25%        [未开始]
+第12-15章 安全与服务 15%     [未开始]
+第16章    数据中心 5%        [未开始]
+第17-19章 WLAN 10%           [未开始]
+第20-22章 运维与排障 10%     [未开始]
+第23章    园区组网 5%        [部分会]
+
+已完成实验（6/6 全部完成 🎉）：
+  实验1 VLAN+Trunk ✅ 12/15
+  实验2 STP ✅ 12/17
+  实验3 链路聚合 ✅ 11/29
+  实验4 静态路由 ✅ 12/08
+  实验5 OSPF ✅ 12/20
+  实验6 ACL+NAT ❌ 待做
+
+最近测试：
+  12/13 重测 30题 → 50%（严格）/ 68%（半对计半）
+  12/17 晚间 6题全对
+  12/20 晚间 2/6（VLAN广播域/设根桥命令/OSPF排障 回退）
+</details>
+
+<h1>② 知识树（23章 → 8块）</h1>
+<details>
+<summary>展开：V2.0 八块权重 + 对应章节</summary>
+<table>
+<tr><th>考纲块</th><th>权重</th><th>对应章节</th></tr>
+<tr><td>数据通信网络基础</td><td>10%</td><td>第1-3章</td></tr>
+<tr><td>以太网技术基础</td><td>20%</td><td>第4-7章</td></tr>
+<tr><td>IP 技术基础</td><td>25%</td><td>第8-11章</td></tr>
+<tr><td>网络安全与服务</td><td>15%</td><td>第12-15章</td></tr>
+<tr><td>数据中心网络</td><td>5%</td><td>第16章</td></tr>
+<tr><td>WLAN 技术</td><td>10%</td><td>第17-19章</td></tr>
+<tr><td>网络运维与排障</td><td>10%</td><td>第20-22章</td></tr>
+<tr><td>园区组网方案</td><td>5%</td><td>第23章</td></tr>
+</table>
+<div class="tip">提分优先级：IP(25%) + 以太网(20%) + 安全(15%) = 60%，三块吃透就及格</div>
+</details>
+
+<h1>③ 实操命令速查</h1>
+<details open>
+<summary>路由器配 IP / 静态路由 / 默认路由</summary>
+<pre>进接口配 IP：
+  system-view
+  interface GigabitEthernet0/0/0
+  ip address 192.168.1.1 24
+  quit
+
+配静态路由（系统视图）：
+  ip route-static 192.168.2.0 24 10.0.0.2
+                  └目的网段┘ └掩码┘ └下一跳┘
+
+配默认路由：
+  ip route-static 0.0.0.0 0.0.0.0 10.0.0.2
+
+保存：
+  quit        （退回用户视图）
+  save  → y</pre>
+<div class="warn">★ 下一跳必须是对端设备的地址，不能写自己<br>
+★ 目的要写网段（最后一位 0），不是主机地址</div>
+</details>
+
+<details>
+<summary>交换机 VLAN / Trunk</summary>
+<pre>建 VLAN：
+  vlan 10
+  quit
+
+给口划 VLAN（接 PC）：
+  interface GigabitEthernet0/0/1
+  port link-type access
+  port default vlan 10
+  quit
+
+Trunk 口（交换机互联）：
+  interface GigabitEthernet0/0/2
+  port link-type trunk
+  port trunk allow-pass vlan 10 20
+  quit</pre>
+</details>
+
+<details>
+<summary>查表命令（拼写必须对）</summary>
+<pre>查接口物理状态      display interface brief
+查接口 IP 状态      display ip interface brief
+查路由表            display ip routing-table
+查 ARP 表           display arp
+查已保存配置        display saved-configuration
+查当前运行配置      display current-configuration</pre>
+<div class="warn">★ display 拼错等于白写 —— 填空对拼写敏感</div>
+</details>
+
+<details>
+<summary>排错四步（ping 不通就按这个查）</summary>
+<pre>① 口    display interface brief
+        → up 吗？down 就查线 / undo shutdown
+② IP    display ip interface brief
+        → IP 配了吗？up/up 吗？
+③ 路由  display ip routing-table
+        → 有目的网段吗？没有就补 ip route-static
+④ 网关  ping 网关
+        → 先 ping 近的，通了再 ping 远的</pre>
+</details>
+
+<h1>④ 易混点对比（每天扫 3 分钟）</h1>
+<details open>
+<summary>OSI vs TCP/IP（最常错）</summary>
+<table>
+<tr><th>对比项</th><th>OSI</th><th>TCP/IP</th></tr>
+<tr><td>层数</td><td>7</td><td>4</td></tr>
+<tr><td>自下而上</td><td>物理/数据链路/网络/传输/会话/表示/应用</td><td>网络接口/网络/传输/应用</td></tr>
+<tr><td>有会话层表示层吗</td><td>有</td><td><b>没有</b>（并入应用层）</td></tr>
+</table>
+<div class="tip">口诀：物链网传会表应 ｜ 上三合一、下二合一、中间不动</div>
+</details>
+
+<details>
+<summary>静态路由 vs OSPF</summary>
+<table>
+<tr><th></th><th>静态路由</th><th>OSPF</th></tr>
+<tr><td>默认优先级</td><td><b>60</b></td><td><b>10</b></td></tr>
+<tr><td>有没有 cost</td><td><b>没有</b></td><td><b>有</b></td></tr>
+<tr><td>下一跳写什么</td><td>以太网写对端 IP；点对点可写出接口</td><td>不需要</td></tr>
+</table>
+</details>
+
+<details>
+<summary>Access vs Trunk</summary>
+<table>
+<tr><th></th><th>Access</th><th>Trunk</th></tr>
+<tr><td>接什么</td><td>PC/AP</td><td>交换机→交换机</td></tr>
+<tr><td>收 untagged</td><td>打 PVID</td><td>打 PVID，不查 allow-pass</td></tr>
+<tr><td>收 tagged</td><td>丢弃</td><td>查 allow-pass</td></tr>
+<tr><td>发出</td><td>剥 tag</td><td>VLAN=PVID 剥；≠PVID 带</td></tr>
+</table>
+</details>
+
+<details>
+<summary>两个 undo（别混）</summary>
+<table>
+<tr><th>命令</th><th>干什么</th></tr>
+<tr><td>undo shutdown</td><td>把 down 的接口叫醒</td></tr>
+<tr><td>undo portswitch</td><td>把二层口转成三层口</td></tr>
+</table>
+</details>
+
+<details>
+<summary>current vs saved 配置</summary>
+<table>
+<tr><th></th><th>current</th><th>saved</th></tr>
+<tr><td>在哪</td><td>内存（正在运行）</td><td>flash（已保存）</td></tr>
+<tr><td>重启后</td><td><b>丢失</b></td><td>保留</td></tr>
+<tr><td>怎么产生</td><td>敲命令就有</td><td><b>敲 save 才有</b></td></tr>
+</table>
+</details>
+
+<details>
+<summary>四个特殊地址 / 掩码长度vs值 / 最长匹配</summary>
+<table>
+<tr><th>地址</th><th>是什么</th></tr>
+<tr><td>0.0.0.0</td><td>未指定（DHCP 源 IP / 默认路由）</td></tr>
+<tr><td>255.255.255.255</td><td>受限广播，路由器不转发</td></tr>
+<tr><td>127.0.0.0/8</td><td>回环</td></tr>
+<tr><td>169.254.0.0/16</td><td>链路本地（APIPA），<b>不是私网</b></td></tr>
+</table>
+<div class="tip">掩码【长度】= /0 /24 /26（位数，越长越优先）<br>
+掩码【值】= 0.0.0.0 / 255.255.255.0（配置里写的）<br>
+最长匹配：两条都能匹配时，选掩码位数长的</div>
+</details>
+
+<details>
+<summary>TCP vs UDP + 端口号</summary>
+<table>
+<tr><th></th><th>TCP</th><th>UDP</th></tr>
+<tr><td>可靠</td><td><b>可靠</b></td><td><b>不可靠</b></td></tr>
+<tr><td>协议</td><td>FTP/HTTP/SSH/Telnet</td><td>DNS/DHCP/TFTP/SNMP/SYSLOG</td></tr>
+</table>
+<pre>FTP 21/20 ｜ TFTP 69 ｜ Telnet 23 ｜ SSH 22
+SNMP 161/162 ｜ SYSLOG 514 ｜ RADIUS 1812/1813 ｜ HWTACACS 49</pre>
+</details>
+
+<h1>④-2 以太网交换基础（第4章 · 12/14 新学）</h1>
+<details open>
+<summary>以太网帧 + 交换机工作原理</summary>
+<pre>【以太网 II 帧结构】
+目的MAC(6) + 源MAC(6) + 类型(2) + 数据(46~1500) + FCS(4)
+
+【三个必背数字】
+最小帧 = 64 字节
+MTU   = 1500 字节（数据部分）
+最大帧 = 1518 字节（整帧）
+★ 不是 4096！
+
+【交换机三个动作】
+① 学习：收到帧 → 把【源 MAC】+【进端口】记进 MAC 表
+        （源=从哪来，记它；目的=要去哪，查它）
+② 泛洪：目的 MAC 查不到 → 从除入口外所有端口发出去
+        （广播 FF:FF:FF:FF:FF:FF 也泛洪）
+③ 转发：目的 MAC 查到 → 只从对应端口发出
+        （查到端口 == 入口 → 丢弃）
+
+MAC 表老化：默认 300 秒</pre>
+</details>
+
+<h1>④-3 生成树 STP / RSTP / MSTP（第6章）</h1>
+<details open>
+<summary>四步计算 + RSTP + MSTP + 实验2</summary>
+<pre>【为什么需要 STP】
+二层环路 → 广播风暴 → 网络瘫痪；STP 把环形【逻辑上】堵成树形
+
+【桥 ID = 桥优先级(2B) + MAC(6B)】
+默认 32768；只能 4096 的倍数（0~61440）；越小越优先，相同比 MAC
+
+【四步计算】
+① 选根桥：全网 BID 最小（RPC=0）
+   ★ 根桥没有根端口，它所有活动口都是 DP
+② 选根端口 RP（每个非根桥 1 个）：到根桥 RPC 最小
+   平局：比发送方 BID → 发送方 PID → 本地 PID
+③ 选指定端口 DP（每条链路 1 个）：广告 RPC 小的一边
+④ 其余全阻塞（AP / Blocking）
+
+【端口状态（5种）+ 30-50秒】
+Disabled→Blocking→Listening(15s)→Learning(15s)→Forwarding
+Blocking→Forwarding = 30s；间接故障 +MaxAge 20s = 50s
+
+【RSTP（802.1w）】
+状态 5→3：Discarding → Learning → Forwarding
+角色 4：RP、DP（原有）；AP 替代端口（根端口备胎，听别人BPDU）、
+        BP 备份端口（指定端口备胎，听自己BPDU）★新增
+P/A 机制：<1s 收敛 ｜ 边缘端口：接终端直接 Forwarding，收 BPDU 失去边缘口身份
+命令：stp mode rstp ｜ stp edged-port enable
+
+【MSTP（802.1s）】
+一个区域多个 MSTI 实例；VLAN 映射实例 → 不同路径 → 负载均衡 + 冗余
+
+【STP/RSTP 共同缺陷】
+所有 VLAN 共享一棵生成树 → 无法负载均衡 → 引出 MSTP
+
+【命令】
+stp enable ｜ stp priority 0（或 stp root primary）
+display stp brief ｜ display stp
+
+【读 display stp】
+CIST Root == CIST Bridge → 自己是根桥
+根桥 ERPC=0、RootPortId=0.0；非根桥 ERPC=路径开销（GE=20000）
+
+【实验2 结果 · 12/17】
+LSW2 priority 4096 → 成根桥；LSW1 根端口 GE0/0/1
+
+【易混：角色 vs 状态】
+角色 = RP/DP/AP/BP ｜ 状态 = Discarding/Learning/Forwarding
+AP 是角色，它的状态是 Discarding
+</pre>
+</details>
+
+<h1>④-4 以太网链路聚合（第7章 · 12/21）</h1>
+<details open>
+<summary>Eth-Trunk / 手工模式 / LACP 模式</summary>
+<pre>【作用】
+把多条物理链路捆成一条逻辑链路 → 增加带宽 + 冗余
+
+【两种模式】
+手工模式 manual load-balance：不协商，一端配就生效
+  → 缺点：不能检测对端/单线故障，可能假通
+LACP 模式 lacp-static：两端协商，成员口 Selected 才转发
+  → 能检测对端/故障，更可靠
+
+【命令】
+interface Eth-Trunk 1
+ mode lacp-static          ← 或 manual load-balance
+ trunkport GigabitEthernet 0/0/1 to 0/0/2
+ quit
+（成员口先清空配置再加入；速率/双工/VLAN 要一致）
+
+【验证】
+display eth-trunk 1   → 成员口是否 Selected
+
+【Unselect 常见原因】
+· 两端模式不一致（一端 manual 一端 lacp）
+· 两端没都配 Eth-Trunk
+· 成员口速率/双工不一致
+
+【实验 3（11/29）】两条线捆成 Eth-Trunk 1，拔一条业务不断
+</pre>
+</details>
+
+
+<h1>⑤ 子网计算（必考）</h1>
+<details open>
+<summary>四步法 + 切分 + 汇聚</summary>
+<pre>【子网四步】以 172.16.9.130/28 为例
+① 块大小 = 2^(32−28) = 16
+② 网络地址 = 130 ÷ 16 = 8.125 → 取整 8 → 8×16 = 128
+③ 广播地址 = 128 + 16 − 1 = 143
+④ 可用范围 = 129 ~ 142
+验：网络+1、广播−1
+
+【切 N 个子网】
+2^k ≥ N → 借 k 位 → 新掩码 = 原 + k
+例：/24 切 8 个 → 2³=8 → 借 3 位 → /27 → 块 32 → 可用 30
+
+【汇聚】
+10.0.0.0/24 + 10.0.1.0/24 = 10.0.0.0/23
+第三段 0 vs 1，前 7 位相同 → 8+8+7 = 23</pre>
+<div class="warn">可用台数 = 块 − 2（网络地址和广播地址不能用）<br>
+网络地址、广播地址都不能配给接口</div>
+</details>
+
+<h1>⑥ 碎片时间复习清单</h1>
+<details>
+<summary>按你手上有几分钟选</summary>
+<pre>【5 分钟】
+· 命令盲写 1 条（写完整拼写）
+· 端口号表默写
+· 6 种拓扑默写：星型/总线/环型/树型/全网状/部分网状
+· 私网三段：10. / 172.16-31. / 192.168.
+
+【10 分钟】
+· 看官方课一小节
+· 错题本高频复发项（OSPF Loading 用 LSR+LSU）
+· 三个结构默写：OSI七层 / TCP-IP四层 / VLAN收发规则
+
+【20-30 分钟】
+· 看课一整节 + 写三句话
+· 子网计算 5 道
+· 重做多选题 5 道（先找错项）
+
+【有电脑】
+· eNSP：复现实验 / 故意配错练排错</pre>
+<div class="tip">铁律：任何空闲时间，先做【命令盲写】—— 这是你现在最缺的</div>
+</details>
+
+<h1>⑦ 今天要做的（2026-12-21 周一）</h1>
+<div class="hd">
+  <b>12/21 周一 · 提速日</b><br>
+  ① 补昨天错 3 条：VLAN 隔离=广播域 ｜ 设根桥 stp priority 0（或 stp root primary）｜ OSPF 卡 ExStart 查 5 项（MTU/Area/设RID/认证/网络类型）<br>
+  ② 第 7 章 以太网链路聚合（30 分钟）<br>
+  ③ 命令盲写 5 条（3 新 + 2 旧）→ 发我<br>
+  ④ 晚间 4 题（18:00 推送）<br>
+  <span class="small">距 12/31 阶段测验：10 天 ｜ 未学 第 7-15 章（9 章）</span>
+</div>
+
+<h1>⑧ 我在别的文件里每天更新什么</h1>
+<details>
+<summary>自动更新的文件清单 + 最近动态</summary>
+<pre>【每天自动更新（在电脑上，不在手机页里）】
+· 每日情报_自动搜集.md   ← 23:00 搜网络新情报（考点/政策/题型）
+· 错题本_留痕_20261130.md ← 判分后追加（现象/正确/错因/次数）
+· 知识库_单文件.md        ← 新知识点
+· 碎片时间复习清单        ← B2 高频复发次数
+· 对比记忆表              ← 易混点
+· 知识树_可视化.html      ← 时间戳 + state
+· 00_当前状态.md          ← 进度/倒计时/决定
+· 意见清单                ← 我的判断 + 改口条件
+· 实验记录 / 实验清单     ← 实验做完就记
+· 每日推送 07:00 / 18:00  ← 当天任务（看课/盲写/排障/检验）
+
+【最近动态】
+12/20：6.5 补完 ｜ 实验5 OSPF 跑通 ｜ 6 个必做实验全部完成
+12/21：第7章 链路聚合 ｜ 新增意见5：旧点复习量 4→12/天
+情报（12/20）：无新情报；一条参考：模拟稳定 800+ 再去考
+</pre>
+</details>
+
+<hr>
+<p class="small">文件都在 D:\Backup\迁移包_20260922\ ｜ 核心在 02_计划与复习\</p>
+
+<div id="zbtn" style="position:fixed;right:10px;bottom:10px;display:flex;gap:8px;z-index:2147483647">
+  <button class="zb" onclick="z(-1)">A-</button>
+  <button class="zb" onclick="z(1)">A+</button>
+</div>
+<script>
+var base = 18;
+var zl = parseFloat(localStorage.getItem('zl') || '1');
+function applyZ(){ document.documentElement.style.fontSize = (base * zl) + 'px'; document.body.style.fontSize = '1rem'; }
+function z(d){ zl = Math.min(2.2, Math.max(0.7, zl + d*0.15)); localStorage.setItem('zl', zl); applyZ(); }
+applyZ();
+</script>
+</body>
+</html>
