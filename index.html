@@ -62,8 +62,11 @@ button.zb{font-size:1.05rem;padding:10px 16px;border-radius:10px;border:1px soli
 第4章     以太网交换基础      [已学 ✅ 12/14]
 第5章     VLAN 原理与配置     [已学 ✅ + 实验1]
 第6章     STP / RSTP / MSTP  [已学 ✅ + 实验2]
-第7章     以太网链路聚合     [12/21 学]
-第8-11章  IP 技术 25%        [未开始]
+第7章     以太网链路聚合     [已学 ✅ 12/21]
+第8章     IP地址与配置      [已学 ✅ 12/22-23]
+第9章     IP路由基础        [已学 ✅ 12/24]
+第10章    OSPF原理与配置    [已学 ✅ 12/25]
+第11章    IPv6              [未学 12/28]
 第12-15章 安全与服务 15%     [未开始]
 第16章    数据中心 5%        [未开始]
 第17-19章 WLAN 10%           [未开始]
@@ -348,6 +351,71 @@ display eth-trunk 1   → 成员口是否 Selected
 </pre>
 </details>
 
+
+<h1>④-5 IP 路由基础（第9章 · 12/24）</h1>
+<details open>
+<summary>三来源 / 优先级 / 选路 / 跨网段转发</summary>
+<pre>【路由三来源 + 默认优先级】
+直连 Direct 0 ｜ OSPF 10 ｜ 静态 Static 60 ｜ RIP 100 ｜ BGP 255
+★ 优先级（Pre 列）越小越优；不是 STP 桥优先级，DHCP 更不发路由
+
+【路由表字段】
+Destination/Mask  Proto  Pre  Cost  Flags  NextHop  Interface
+
+【选路顺序（三步）】
+① 最长匹配：掩码长的优先
+② 掩码相同 → 比优先级（小者优先）
+③ 优先级相同 → 比 cost（小者优先）
+
+【跨网段转发（课件 7 步）】
+PC1→网关：源MAC=PC1 目的MAC=网关 ｜ 源IP 目的IP 不变
+R1：解封装→查路由表→查ARP→重封装（源MAC=出接口，目的MAC=下一跳）
+R2：同理 → 查ARP得PC2 MAC → 重封装 → 发给PC2
+★ 源IP/目的IP 全程不变；源MAC/目的MAC 每跳变；TTL 每跳-1
+★ 每跳两件事：查路由表（找下一跳）+ 查 ARP（找下一跳 MAC）
+
+【实验踩坑 · 12/24】
+· sysname 要在 system-view 敲
+· 路由器 GE 口没有 port link-type（交换机才用）
+· 互联口必须同网段；同一路由器的口不能同网段
+· 静态/默认路由的下一跳 = 对端路由器地址
+</pre>
+</details>
+
+<h1>④-6 OSPF 原理与配置（第10章 · 12/25）</h1>
+<details open>
+<summary>7状态 / 5报文 / DR-BDR / 区域 / 反掩码 / 配置</summary>
+<pre>【基础】
+链路状态路由协议；IP 协议号 89；组播 224.0.0.5 / 224.0.0.6
+
+【7 个状态】
+Down → Init → 2-Way → ExStart → Exchange → Loading → Full
+· Init：收到Hello但对方没收到我 → 单向/认证/掩码
+· 2-Way：双向（DR/BDR 选举在之后）
+· ExStart：主从协商（Router ID 大者为 Master）
+· Exchange：交换 DD 摘要 ｜ Loading：LSR/LSU/LSAck → Full
+★ 邻居(2-Way) ≠ 邻接(Full)
+
+【5 种报文】Hello / DD / LSR / LSU / LSAck
+
+【DR/BDR】优先级(默认1)高者；相同比 Router ID 大者；DR 不可抢占
+
+【区域】Area 0 骨干；非骨干必须接 Area 0；跨两区 = ABR
+
+【配置】
+ospf 1 router-id 1.1.1.1
+ area 0
+  network 10.1.12.0 0.0.0.3
+  network 1.1.1.1 0.0.0.0
+反掩码 = 255.255.255.255 − 掩码：/24→0.0.0.255 ｜ /30→0.0.0.3 ｜ /32→0.0.0.0
+
+【查看】display ospf peer / peer brief / interface / routing
+
+【故障】
+卡 ExStart/Exchange 5 项：MTU / Area ID / RID冲突 / 认证 / 网络类型
+卡 Init：单向不通 / 认证不一致 / 掩码不一致
+</pre>
+</details>
 
 <h1>⑤ 子网计算（必考）</h1>
 <details open>
